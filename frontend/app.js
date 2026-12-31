@@ -24,7 +24,7 @@ return d}function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;
         $('autherror').textContent='';
         try{let body={email:$('email').value,password:$('password').value};
         if(authMode==='register')Object.assign(body,{name:$('name').value,phone:$('phone').value});
-        let d=await fetch('${API}/api/${authMode}',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{let j=await r.json();
+        let d=await fetch(`${API}/api/${authMode}`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>{let j=await r.json();
             if(!r.ok)throw Error(j.detail);
             return j});
             token=d.token;
